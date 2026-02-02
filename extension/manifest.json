@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "B站画中画侧键控制",
+  "version": "2.8",
+  "description": "配合Python脚本实现全局侧键控制B站视频暂停/播放。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.bilibili.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js"
+      ],
+      "matches": [
+        "*://*.bilibili.com/*"
+      ]
+    }
+  ],
+  "permissions": [
+    "alarms"
+  ],
+  "action": {}
+}
